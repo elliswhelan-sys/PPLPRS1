@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange | Built for PPL PRS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a1628;color:#e8f0fb;line-height:1.6;}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;border-bottom:1px solid rgba(255,255,255,0.1);position:sticky;top:0;background:#0a1628;z-index:100;}
+.logo-wrap{display:flex;align-items:center;gap:0.7rem;}
+.logo-box{width:36px;height:36px;border-radius:6px;background:#1d6ff0;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-text{font-size:1.3rem;font-weight:700;color:#fff;letter-spacing:-0.5px;}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-tag{font-size:0.75rem;color:rgba(255,255,255,0.45);}
+.nav-cta{background:#1d6ff0;color:#fff;padding:0.5rem 1.4rem;border-radius:6px;font-size:0.875rem;font-weight:600;text-decoration:none;}
+.hero{max-width:860px;margin:0 auto;padding:5.5rem 2rem 4rem;text-align:center;}
+.hero-label{display:inline-block;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;color:#7ab3f5;background:rgba(29,111,240,0.2);padding:0.3rem 1rem;border-radius:20px;margin-bottom:1.5rem;text-transform:uppercase;border:1px solid rgba(29,111,240,0.4);}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.15;color:#fff;margin-bottom:1.3rem;letter-spacing:-0.03em;}
+.hero h1 span{color:#7ab3f5;}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,0.65);max-width:640px;margin:0 auto 2.5rem;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:#1d6ff0;color:#fff;padding:0.8rem 2rem;border-radius:8px;font-size:0.95rem;font-weight:600;text-decoration:none;}
+.btn-secondary{border:1.5px solid rgba(255,255,255,0.3);color:#fff;padding:0.8rem 2rem;border-radius:8px;font-size:0.95rem;font-weight:600;text-decoration:none;}
+.roi-banner{background:rgba(29,111,240,0.15);border-top:1px solid rgba(29,111,240,0.3);border-bottom:1px solid rgba(29,111,240,0.3);padding:2.2rem 2rem;}
+.roi-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;text-align:center;}
+.roi-num{font-size:2.4rem;font-weight:700;color:#7ab3f5;line-height:1;}
+.roi-label{font-size:0.82rem;color:rgba(255,255,255,0.6);margin-top:0.35rem;}
+section{padding:4.5rem 2rem;}
+.si{max-width:960px;margin:0 auto;}
+.stag{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;color:#7ab3f5;text-transform:uppercase;margin-bottom:0.6rem;}
+.sh{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:#fff;margin-bottom:0.8rem;letter-spacing:-0.02em;}
+.ss{font-size:0.95rem;color:rgba(255,255,255,0.6);max-width:600px;margin-bottom:2.5rem;}
+.divider{border:none;border-top:1px solid rgba(255,255,255,0.07);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+@media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr;}}
+.pain-card{background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.25);border-radius:12px;padding:1.3rem 1.4rem;}
+.pain-card h3{font-size:0.9rem;font-weight:700;color:#fca5a5;margin-bottom:0.4rem;}
+.pain-card p{font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.55;}
+.pain-quote{font-style:italic;color:rgba(255,255,255,0.38);font-size:0.82rem;margin-top:0.6rem;border-left:2px solid rgba(220,38,38,0.4);padding-left:0.7rem;}
+.ps-col h3{font-size:0.95rem;font-weight:700;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid;}
+.ps-col.problem h3{color:#fca5a5;border-color:rgba(252,165,165,0.3);}
+.ps-col.solution h3{color:#86efac;border-color:rgba(134,239,172,0.3);}
+.ps-item{display:flex;align-items:flex-start;gap:0.7rem;margin-bottom:0.85rem;font-size:0.87rem;color:rgba(255,255,255,0.7);line-height:1.5;}
+.ps-icon{width:18px;height:18px;flex-shrink:0;margin-top:2px;}
+.benefit-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:1.4rem 1.5rem;}
+.benefit-card:hover{background:rgba(29,111,240,0.1);border-color:rgba(29,111,240,0.4);}
+.benefit-icon{width:36px;height:36px;background:rgba(29,111,240,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+.benefit-card h3{font-size:0.93rem;font-weight:700;color:#fff;margin-bottom:0.4rem;}
+.benefit-card p{font-size:0.84rem;color:rgba(255,255,255,0.58);line-height:1.55;}
+.wheel-detail{width:100%;max-width:680px;min-height:110px;border-radius:12px;padding:1.25rem 1.5rem;border:1.5px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);transition:border-color 0.2s;}
+.wheel-detail h3{font-size:1rem;font-weight:700;margin-bottom:0.4rem;color:#7ab3f5;}
+.wheel-detail p{font-size:0.88rem;line-height:1.6;color:rgba(255,255,255,0.65);margin:0;}
+.wheel-detail ul{margin:0.5rem 0 0 1rem;padding:0;font-size:0.85rem;color:rgba(255,255,255,0.65);line-height:1.7;}
+.calc-wrap{background:rgba(29,111,240,0.1);border:1px solid rgba(29,111,240,0.3);border-radius:14px;padding:2.5rem;max-width:720px;}
+.calc-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem;flex-wrap:wrap;}
+.calc-row label{font-size:0.85rem;color:rgba(255,255,255,0.7);min-width:210px;}
+.calc-row input[type=range]{flex:1;min-width:120px;accent-color:#1d6ff0;}
+.calc-val{font-size:0.9rem;font-weight:700;color:#7ab3f5;min-width:70px;text-align:right;}
+.calc-result{background:#1d6ff0;border-radius:10px;padding:1.4rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.result-label{font-size:0.72rem;opacity:0.75;margin-bottom:0.2rem;color:#fff;}
+.result-num{font-size:1.5rem;font-weight:700;color:#fff;}
+.highlight-box{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:10px;padding:1rem 1.3rem;margin-top:1.5rem;font-size:0.87rem;color:rgba(255,255,255,0.65);}
+.highlight-box strong{color:#fcd34d;}
+.pricing-card{background:rgba(29,111,240,0.1);border:1.5px solid rgba(29,111,240,0.4);border-radius:14px;padding:2rem 2.5rem;max-width:720px;}
+.pricing-card h3{font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:1.4rem;}
+.price-breakdown{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;margin:1.4rem 0 1.2rem;}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.86rem;color:rgba(255,255,255,0.7);}
+.price-row:last-of-type{border-bottom:none;}
+.price-val{font-weight:700;color:#7ab3f5;}
+.price-free{font-weight:700;color:#86efac;}
+.price-total{background:#1d6ff0;border-radius:10px;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#fff;}
+.price-total .total-num{font-size:1.5rem;}
+.price-note{font-size:0.78rem;color:rgba(255,255,255,0.4);margin-top:0.8rem;}
+.urgency-banner{background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.35);border-radius:12px;padding:1.2rem 1.6rem;display:flex;align-items:flex-start;gap:1rem;margin-bottom:2.5rem;}
+.urgency-banner p{font-size:0.88rem;color:rgba(255,255,255,0.75);line-height:1.6;}
+.urgency-banner strong{color:#fca5a5;}
+.testi-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:1.4rem 1.5rem;}
+.testi-quote{font-size:0.9rem;color:rgba(255,255,255,0.72);line-height:1.6;font-style:italic;margin-bottom:1rem;}
+.testi-author{font-size:0.8rem;font-weight:700;color:#7ab3f5;}
+.testi-role{font-size:0.78rem;color:rgba(255,255,255,0.4);}
+.stars{color:#f59e0b;font-size:0.85rem;margin-bottom:0.8rem;}
+.play-btn{display:inline-flex;align-items:center;gap:0.75rem;background:#1d6ff0;color:#fff;padding:0.9rem 2rem;border-radius:8px;font-size:0.95rem;font-weight:600;text-decoration:none;}
+.cta-section{background:linear-gradient(135deg,#0f2d6b 0%,#1d6ff0 100%);text-align:center;}
+.cta-section h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:#fff;margin-bottom:0.8rem;}
+.cta-section p{color:rgba(255,255,255,0.75);font-size:1rem;margin-bottom:2rem;}
+.btn-white{background:#fff;color:#1d6ff0;padding:0.8rem 2rem;border-radius:8px;font-size:0.95rem;font-weight:700;text-decoration:none;display:inline-block;}
+svg text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-box"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="2" width="18" height="18" rx="1" fill="white"/><rect x="7" y="7" width="8" height="8" rx="0.5" fill="#1d6ff0"/><rect x="12" y="7" width="3" height="3" fill="white"/></svg></div>
+    <span class="logo-text">BigChange</span>
+  </div>
+  <div class="nav-right">
+    <span class="nav-tag">Prepared for PPL PRS</span>
+    <a href="#cta" class="nav-cta">Book a follow-up</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="hero-label">Field Team Safety & Compliance Management</span>
+  <h1>Know your team is safe.<br><span>Every check-in. Every night.</span></h1>
+  <p>BigChange gives Ash and the PPL PRS team a real solution to the failed H&S audit — a proper check-in and check-out system with live tracking, automated alerts, digital risk assessments, and a full dashboard for the National Account Manager. No more Find My Friends. No more WhatsApp pings.</p>
+  <div class="hero-btns">
+    <a href="#cta" class="btn-primary">Book the director demo</a>
+    <a href="#recording" class="btn-secondary">Watch our call back</a>
+  </div>
+</div>
+
+<div class="roi-banner">
+  <div class="roi-inner">
+    <div><div class="roi-num">10</div><div class="roi-label">Field team members — all trackable in real time</div></div>
+    <div><div class="roi-num">2–7</div><div class="roi-label">Appointments per person per day — all monitored</div></div>
+    <div><div class="roi-num">£25</div><div class="roi-label">Per user per month — licence only</div></div>
+    <div><div class="roi-num">Jan 2026</div><div class="roi-label">Failed H&S audit — re-audit approaching</div></div>
+  </div>
+</div>
+
+<!-- PAIN POINTS -->
+<section>
+  <div class="si">
+    <div class="urgency-banner">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="#fca5a5" stroke-width="1.8"/><path d="M12 9v4M12 17h.01" stroke="#fca5a5" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <p><strong>Re-audit approaching:</strong> PPL PRS failed a health and safety audit in January 2026 due to the lack of a formal check-in and check-out system for the field team. BigChange solves this directly — with timestamped check-ins, live location tracking, automated overdue alerts, and digital risk assessments. This needs to be in place before the re-audit.</p>
+    </div>
+    <div class="stag">We heard you</div>
+    <h2 class="sh">The problems you told us about</h2>
+    <p class="ss">Here's exactly what came up in your call with Ryan — and how BigChange solves each one.</p>
+    <div class="grid3">
+      <div class="pain-card"><h3>No formal check-in / check-out system</h3><p>The failed audit exposed that there's no defined process to confirm field team members have arrived at and departed from appointments safely. If something happens between jobs, there's no record and no alert.</p><p class="pain-quote">"We lack a defined check-in and check-out system. If something happens between appointments, there's a real liability risk."</p></div>
+      <div class="pain-card"><h3>No overdue alerts — late-night visits are a risk</h3><p>Some team members visit bars and clubs until 10 or 11pm. If someone's travel time should be 40 minutes but they haven't checked into their next appointment after two hours, nobody knows until it's too late.</p><p class="pain-quote">"They visit bars and clubs late at night. The check-in and check-out feature is critical for these after-hours appointments."</p></div>
+      <div class="pain-card"><h3>Using Find My Friends and WhatsApp as a workaround</h3><p>The team is currently improvising with Find My Friends and WhatsApp check-ins to show auditors something is being done. This isn't a compliant solution and won't satisfy a re-audit.</p><p class="pain-quote">"We're using workarounds like Find My Friends and WhatsApp check-ins to show auditors we're taking action."</p></div>
+      <div class="pain-card"><h3>No digital risk assessments for after-hours work</h3><p>For late-night visits to venues where alcohol is being served, a risk assessment should be completed before the appointment begins. Currently there's no structured digital way to do this.</p><p class="pain-quote">"We need somewhere to upload health and safety documentation — particularly for after-hours work where alcohol is being served."</p></div>
+      <div class="pain-card"><h3>Vehicle checks sent manually every month</h3><p>Ash manually sends out a vehicle checklist to the team each month for sign-off. It's time-consuming, easy to miss, and leaves gaps in the compliance record if someone doesn't respond.</p><p class="pain-quote">"We currently manually send out a vehicle checklist monthly to the team, which they need to sign off."</p></div>
+      <div class="pain-card"><h3>No dashboard visibility for the back office</h3><p>Neither Ash nor the National Account Manager has a live view of where the field team is, when they've checked in, or whether anyone is overdue. Everything relies on the team self-reporting.</p><p class="pain-quote">"We require a dashboard view for myself and the National Account Manager to monitor check-ins and check-outs."</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WHEEL -->
+<section style="background:rgba(255,255,255,0.02);">
+  <div class="si">
+    <div class="stag">The platform</div>
+    <h2 class="sh">Everything connected in one system</h2>
+    <p class="ss">Click any segment to explore what BigChange does in that part of your business.</p>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2rem;padding:1rem 0 1rem;">
+      <svg id="wheel" viewBox="0 0 420 420" width="340" height="340" style="display:block;cursor:pointer;flex-shrink:0;">
+        <defs><filter id="glow" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="rgba(122,179,245,0.6)"/></filter></defs>
+      </svg>
+      <div class="wheel-detail" id="wdetail">
+        <h3 id="wt">Click a segment to explore</h3>
+        <p id="wb">BigChange connects every part of PPL PRS field operations — from the moment a team member starts driving to check-in, check-out, risk assessments, and the back-office dashboard — in a single platform.</p>
+      </div>
+      <p style="font-size:0.78rem;color:rgba(255,255,255,0.3);margin:0;">8 core areas · click to highlight</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FIX -->
+<section>
+  <div class="si">
+    <div class="stag">How BigChange fixes this</div>
+    <h2 class="sh">A proper H&S solution. Not a workaround.</h2>
+    <p class="ss">BigChange replaces Find My Friends, WhatsApp check-ins, and monthly manual vehicle checklists — with a compliant, auditable system the directors can present with confidence.</p>
+    <div class="grid2">
+      <div class="ps-col problem">
+        <h3>❌ Right now</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.5)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No formal check-in or check-out — failed the H&S audit</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.5)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Find My Friends and WhatsApp — not audit-compliant</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.5)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No overdue alerts for missed check-ins</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.5)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No digital risk assessments for after-hours bar/club visits</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.5)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Vehicle checks sent manually by Ash every month</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.5)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No back-office dashboard — Ash and NAM flying blind</div>
+      </div>
+      <div class="ps-col solution">
+        <h3>✓ With BigChange</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.5)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Timestamped check-in and check-out on every appointment — fully auditable</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.5)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>GPS-verified location data — compliant evidence for re-audit</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.5)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Automated overdue alerts — if a team member is late checking in, Ash is notified</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.5)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Digital dynamic risk assessments forced before after-hours jobs begin</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.5)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Forced vehicle checks on login every Monday — no chasing, no gaps</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.5)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Live dashboard for Ash and the NAM — all 10 field members visible in real time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FEATURES -->
+<section style="background:rgba(255,255,255,0.02);">
+  <div class="si">
+    <div class="stag">Built for your workflow</div>
+    <h2 class="sh">Features that matter most for PPL PRS</h2>
+    <p class="ss">Everything we covered in your call with Ryan — here's what BigChange will actually do for Ash, the National Account Manager, and the field team day to day.</p>
+    <div class="grid3">
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="3" width="18" height="18" rx="2" stroke="#7ab3f5" stroke-width="1.8"/></svg></div><h3>Check-in & check-out — timestamped</h3><p>Field team members tap Start Job when they arrive and Finish Job when they leave. Every check-in is GPS-stamped, time-stamped, and logged permanently. No forms for standard appointments — just two taps. Full audit trail for the re-audit.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="#7ab3f5" stroke-width="1.8"/><path d="M12 9v4M12 17h.01" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Overdue alerts — automated safety net</h3><p>If a team member's expected travel time is 40 minutes but they haven't checked in after 2 hours, BigChange flags it automatically. Ash gets an alert before it becomes an emergency — critical for late-night bar and club visits.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="#7ab3f5" stroke-width="1.8"/><circle cx="12" cy="10" r="3" stroke="#7ab3f5" stroke-width="1.8"/></svg></div><h3>Live tracking dashboard</h3><p>Ash and the National Account Manager get a live map view of all 10 field team members — where they are, which appointment they're at, how long they've been on site, and their full journey for the day. Real-time, not self-reported.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Dynamic risk assessments — forced before after-hours jobs</h3><p>For late-night visits to bars and clubs, a dynamic risk assessment is completed on the app before the job begins. BigChange forces it — the team member cannot start the job until it's signed off. Evidence of compliance, every time.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Automated vehicle checks every Monday</h3><p>Vehicle checks are forced on login every Monday — or as often as you need. The team can't see their appointments until the check is completed and signed off. Ash never has to send the checklist manually again.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="2" stroke="#7ab3f5" stroke-width="1.8"/><path d="M12 18h.01" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Works on existing iPhones — no new hardware needed</h3><p>BigChange runs on iOS and Android. The field team use their existing work iPhones — no new devices required. If battery drain becomes an issue, optional Samsung tablets with in-car charging cradles are available at just £20/user/month extra.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="#7ab3f5" stroke-width="1.8"/><path d="M16 2v4M8 2v4M3 10h18" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Teams calendar integration</h3><p>The field team currently book their own appointments into Microsoft Teams. BigChange can receive those appointments — either via a third-party integration or by the team CC-ing their Teams email into the job confirmation, populating both systems without duplication.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Journey tracking & driving data</h3><p>Full journey replay for every field team member — where they went, how long they spent at each location, speeding, harsh braking. Back office can see the exact route taken and all stops made throughout the day.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#7ab3f5" stroke-width="1.8"/></svg></div><h3>Customer ETA notifications</h3><p>When a field team member is within a set distance of their next appointment, BigChange automatically texts or emails the business to let them know they're on their way. Professional, proactive, and no manual calls needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CALL RECORDING -->
+<section id="recording">
+  <div class="si" style="text-align:center;max-width:700px;">
+    <div class="stag">Your call with Ryan</div>
+    <h2 class="sh">Watch back our full conversation</h2>
+    <p class="ss" style="margin:0 auto 2rem;">Share the demo with your directors ahead of tomorrow's presentation. Watch back everything we covered — live tracking, check-in/check-out, risk assessments, vehicle checks, and pricing.</p>
+    <a href="#" class="play-btn" style="opacity:0.5;cursor:default;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.8"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
+      Recording link coming soon
+    </a>
+    <p style="margin-top:0.9rem;font-size:0.78rem;color:rgba(255,255,255,0.35);">Ryan will share the link via email · Opens in a new tab</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ROI CALC -->
+<section id="roi" style="background:rgba(255,255,255,0.02);">
+  <div class="si">
+    <div class="stag">ROI calculator</div>
+    <h2 class="sh">What could BigChange save PPL PRS?</h2>
+    <p class="ss">Pre-set to your team of 10. Adjust to see your estimated admin and compliance time savings.</p>
+    <div class="calc-wrap">
+      <div class="calc-row"><label>Field team members</label><input type="range" min="5" max="30" value="10" id="engineers" step="1" oninput="roiCalc()"><span class="calc-val" id="engOut">10</span></div>
+      <div class="calc-row"><label>Appointments per person per day</label><input type="range" min="2" max="10" value="4" id="jobs" step="1" oninput="roiCalc()"><span class="calc-val" id="jobsOut">4</span></div>
+      <div class="calc-row"><label>Working days per year</label><input type="range" min="200" max="260" value="235" step="5" id="jval" oninput="roiCalc()"><span class="calc-val" id="valOut">235</span></div>
+      <div class="calc-result">
+        <div><div class="result-label">Appointments tracked & logged / year</div><div class="result-num" id="rev">9,400</div></div>
+        <div><div class="result-label">Admin hours saved / year</div><div class="result-num" id="admin">587 hrs</div></div>
+        <div><div class="result-label">H&S audit status</div><div class="result-num">Compliant ✓</div></div>
+        <div><div class="result-label">Vehicle checks automated</div><div class="result-num">52/year</div></div>
+      </div>
+      <div class="highlight-box"><strong>Based on your call:</strong> With 10 field team members doing 2–7 appointments daily, BigChange automatically logs every check-in and check-out — creating a complete, timestamped, GPS-verified compliance record for the re-audit without any manual effort from Ash.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PRICING -->
+<section>
+  <div class="si">
+    <div class="stag">Your quote</div>
+    <h2 class="sh">What BigChange costs for PPL PRS</h2>
+    <p class="ss">Two options based on your call — mobile only (existing iPhones) or with hardware. Adjust the team size slider to model your exact scenario.</p>
+    <div class="pricing-card">
+      <h3>PPL PRS — interactive pricing</h3>
+      <div class="calc-row"><label style="color:rgba(255,255,255,0.7);min-width:240px;font-size:0.85rem;">Field team members</label><input type="range" min="1" max="30" value="10" step="1" id="p-eng" oninput="pCalc()" style="flex:1;min-width:120px;accent-color:#1d6ff0;"><span class="calc-val" id="p-eng-out">10</span></div>
+      <div class="calc-row"><label style="color:rgba(255,255,255,0.7);min-width:240px;font-size:0.85rem;">Back-office users (Ash + NAM)</label><input type="range" min="1" max="10" value="2" step="1" id="p-dir" oninput="pCalc()" style="flex:1;min-width:120px;accent-color:#1d6ff0;"><span class="calc-val" id="p-dir-out">2</span></div>
+      <div class="price-breakdown">
+        <div class="price-row"><span id="p-eng-label">10 field licences @ £25/user</span><span class="price-val" id="p-eng-cost">£250/mo</span></div>
+        <div class="price-row"><span id="p-dir-label">2 back-office licences @ £25/user</span><span class="price-val" id="p-dir-cost">£50/mo</span></div>
+        <div class="price-row"><span>Optional: Samsung tablet + charging cradle</span><span class="price-val">+£20/user/mo</span></div>
+        <div class="price-row"><span>Onboarding manager + 24/7 UK support (12 months)</span><span class="price-val">£100/mo</span></div>
+      </div>
+      <div class="price-total"><span>Estimated total — mobile only (excl. VAT)</span><span class="total-num" id="p-total">~£400/mo</span></div>
+      <p class="price-note">Mobile-only licence: £25/user/mo — 12-month minimum. With hardware (tablet + cradle): £45/user/mo — 36-month minimum. Team already has iPhones — Ryan recommends starting mobile-only. Formal quote to follow. Prices exclude VAT.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TESTIMONIALS -->
+<section style="background:rgba(255,255,255,0.02);">
+  <div class="si">
+    <div class="stag">From field-based businesses</div>
+    <h2 class="sh">What other field teams say about BigChange</h2>
+    <div class="grid3">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"The check-in and check-out system gave us the audit evidence we needed immediately. Our H&S compliance went from a concern to a strength overnight."</p><div class="testi-author">Operations Manager</div><div class="testi-role">Field Services Business, UK</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"We used to rely on WhatsApp to know our team was safe. Now the dashboard tells us everything — location, time on site, journey data. It's transformed how we manage lone workers."</p><div class="testi-author">Fleet Manager</div><div class="testi-role">Mobile Field Team, UK</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"The forced vehicle checks and digital risk assessments mean our compliance record is always audit-ready. We passed our re-audit with zero concerns."</p><div class="testi-author">Health & Safety Manager</div><div class="testi-role">UK Field Services Company</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cta" class="cta-section">
+  <div class="si">
+    <h2>Ready for the director presentation?</h2>
+    <p>Ash is presenting to the directors tomorrow. Share this page so they can see exactly how BigChange solves the H&S audit issue — and book the follow-up live demo for the directors and field sales manager.</p>
+    <a href="https://www.bigchange.com/demo" class="btn-white">Book the follow-up demo</a>
+    <p style="margin-top:1.2rem;font-size:0.8rem;color:rgba(255,255,255,0.5);">Works on existing iPhones · £25/user/mo · 24/7 UK-based support · Audit-ready from day one</p>
+  </div>
+</section>
+
+<script>
+var SEGS=[
+  {label:"Check-in / check-out",color:"#1d6ff0",light:"rgba(29,111,240,0.3)",title:"Check-in & check-out — the core requirement",body:"Field team members tap Start Job on arrival and Finish Job on departure. Every check-in is GPS-stamped, time-stamped, and permanently logged. For standard appointments, it's just two taps — no lengthy forms. For after-hours jobs, a risk assessment is attached automatically.",points:["Timestamped arrival and departure on every appointment","GPS-verified location — not self-reported","Simple two-tap process for standard jobs","Full audit trail ready for the H&S re-audit"]},
+  {label:"Overdue alerts",color:"#dc2626",light:"rgba(220,38,38,0.3)",title:"Overdue alerts — automated safety net",body:"If a team member's expected travel time is 40 minutes but they haven't checked in after 2 hours, BigChange flags it automatically. Ash gets an alert before it becomes an emergency. Critical for late-night visits to bars and clubs.",points:["Set expected travel times between appointments","Alert triggered if check-in is overdue","Ash and NAM notified immediately","Applies to all appointments — especially after-hours"]},
+  {label:"Live tracking",color:"#0f9e6e",light:"rgba(15,158,110,0.3)",title:"Live dashboard — full visibility for Ash & NAM",body:"A live map showing all 10 field team members — where they are, which appointment they're at, how long they've been on site, and their ETA to the next stop. Ash and the National Account Manager can see everything without calling anyone.",points:["Live map of all 10 field team members","Current appointment status and time on site","Journey history and full route replay","Speeding, harsh braking, and driving data"]},
+  {label:"Risk assessments",color:"#7c3aed",light:"rgba(124,58,237,0.3)",title:"Dynamic risk assessments — forced before after-hours jobs",body:"For late-night visits to bars and clubs, a dynamic risk assessment is completed on the app before the job begins. BigChange forces it — the team member cannot start the job until it's signed off. Digital, timestamped, and permanently stored.",points:["Attached automatically to after-hours job types","Cannot be skipped — forced workflow","Simple yes/no questions on the phone","Evidence of compliance for every late-night visit"]},
+  {label:"Vehicle checks",color:"#d97706",light:"rgba(217,119,6,0.3)",title:"Vehicle checks — forced on login, never missed",body:"Ash currently sends vehicle checklists manually every month. BigChange forces them automatically — on login every Monday (or daily if preferred), the team member must complete the vehicle check before their appointments are visible. No chasing, no gaps.",points:["Forced on login — can't skip or bypass","Ash never has to send the checklist manually again","Signed off digitally — permanent compliance record","Can be set daily, weekly, or monthly"]},
+  {label:"Mobile app",color:"#16a34a",light:"rgba(22,163,74,0.3)",title:"Mobile app — works on existing iPhones",body:"BigChange runs on iOS and Android. The field team use their existing work iPhones — no new devices needed. The app tracks journeys, handles check-ins, and captures risk assessments. If battery becomes an issue, optional Samsung tablets with in-car charging cradles are available at £20/user/month extra.",points:["iOS and Android compatible","Works on existing work iPhones","Cloud-based — works without signal too","Optional tablet + charging cradle at £20/user/mo"]},
+  {label:"Teams integration",color:"#db2777",light:"rgba(219,39,119,0.3)",title:"Microsoft Teams — appointment visibility",body:"The field team book their own appointments in Teams. BigChange can receive those appointments — either via a third-party integration that scrapes Teams, or by the team CC-ing their Teams email into the job confirmation, populating both calendars without duplication or cost.",points:["Third-party integration to pull from Teams automatically","Or CC Teams email into job confirmation — free option","Both systems stay in sync","No need to double-book appointments"]},
+  {label:"CRM & jobs",color:"#0891b2",light:"rgba(8,145,178,0.3)",title:"CRM & job management — customer visits",body:"Create a customer contact from any business address — auto-populated from Google Maps. Attach access notes, specific arrival instructions, or questionnaire templates. The field team see everything they need before they arrive, with all documentation attached to the job.",points:["Customer contacts auto-populated from Google Maps","Access codes and arrival instructions visible on app","Job type determines which documents attach automatically","ETA notification sent to business when team is nearby"]}
+];
+
+(function(){
+  var cx=210,cy=210,oR=185,iR=70,n=SEGS.length,active=-1;
+  var svg=document.getElementById('wheel'),det=document.getElementById('wdetail'),wt=document.getElementById('wt'),wb=document.getElementById('wb');
+  function xy(a,r){return[cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+  function path(i,exp){
+    var g=0.03,s=(i/n)*2*Math.PI-Math.PI/2+g,e=((i+1)/n)*2*Math.PI-Math.PI/2-g,OR=exp?oR+12:oR,IR=exp?iR-8:iR;
+    var a=xy(s,OR),b=xy(e,OR),c=xy(e,IR),d=xy(s,IR);
+    return'M'+a[0]+' '+a[1]+' A'+OR+' '+OR+' 0 0 1 '+b[0]+' '+b[1]+' L'+c[0]+' '+c[1]+' A'+IR+' '+IR+' 0 0 0 '+d[0]+' '+d[1]+'Z';
+  }
+  function lpos(i){var m=((i+0.5)/n)*2*Math.PI-Math.PI/2,r=(oR+iR)/2+4;return[cx+r*Math.cos(m),cy+r*Math.sin(m)];}
+  function wrap(t,max){var ws=t.split(' '),ls=[],l='';ws.forEach(function(w){if((l+' '+w).trim().length>max&&l){ls.push(l.trim());l=w;}else l=(l+' '+w).trim();});if(l)ls.push(l);return ls;}
+  function el(tag,at){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.keys(at).forEach(function(k){e.setAttribute(k,at[k]);});return e;}
+  SEGS.forEach(function(seg,i){
+    var g=document.createElementNS('http://www.w3.org/2000/svg','g');g.style.cursor='pointer';
+    var p=el('path',{d:path(i,false),fill:seg.light,stroke:'rgba(255,255,255,0.1)','stroke-width':'1.5'});
+    p.id='s'+i;g.appendChild(p);
+    var lp=lpos(i),lines=wrap(seg.label,10),lh=13,sy=lp[1]-((lines.length-1)*lh)/2;
+    lines.forEach(function(line,li){
+      var t=el('text',{x:lp[0],y:sy+li*lh,'text-anchor':'middle','dominant-baseline':'middle','font-size':'11','font-weight':'700',fill:'#fff'});
+      t.textContent=line;g.appendChild(t);
+    });
+    g.addEventListener('click',function(){
+      if(active===i){
+        active=-1;p.setAttribute('fill',seg.light);p.setAttribute('d',path(i,false));p.removeAttribute('filter');
+        wt.textContent='Click a segment to explore';wt.style.color='#7ab3f5';
+        wb.textContent='BigChange connects every part of PPL PRS field operations — from the moment a team member starts driving to check-in, check-out, risk assessments, and the back-office dashboard — in a single platform.';
+        var ul=det.querySelector('ul');if(ul)ul.remove();det.style.borderColor='rgba(255,255,255,0.12)';return;
+      }
+      if(active>=0){var ps=SEGS[active],pp=document.getElementById('s'+active);pp.setAttribute('fill',ps.light);pp.setAttribute('d',path(active,false));pp.removeAttribute('filter');}
+      active=i;p.setAttribute('fill',seg.color);p.setAttribute('d',path(i,true));p.setAttribute('filter','url(#glow)');
+      wt.textContent=seg.title;wt.style.color=seg.color;wb.textContent=seg.body;
+      var oldUl=det.querySelector('ul');if(oldUl)oldUl.remove();
+      var ul=document.createElement('ul');ul.style.cssText='margin:0.5rem 0 0 1rem;padding:0;font-size:0.85rem;color:rgba(255,255,255,0.65);line-height:1.7;';
+      seg.points.forEach(function(pt){var li=document.createElement('li');li.textContent=pt;ul.appendChild(li);});
+      det.appendChild(ul);det.style.borderColor=seg.color;
+    });
+    svg.appendChild(g);
+  });
+  var c=el('circle',{cx:cx,cy:cy,r:iR-6,fill:'#1d6ff0'});svg.appendChild(c);
+  var t1=el('text',{x:cx,y:cy-10,'text-anchor':'middle','font-size':'14','font-weight':'700',fill:'#fff'});t1.textContent='BigChange';svg.appendChild(t1);
+  var t2=el('text',{x:cx,y:cy+9,'text-anchor':'middle','font-size':'10',fill:'rgba(255,255,255,0.55)'});t2.textContent='all-in-one platform';svg.appendChild(t2);
+})();
+
+function roiCalc(){
+  var e=+document.getElementById('engineers').value,j=+document.getElementById('jobs').value,d=+document.getElementById('jval').value;
+  document.getElementById('engOut').textContent=e;
+  document.getElementById('jobsOut').textContent=j;
+  document.getElementById('valOut').textContent=d;
+  var total=e*j*d;
+  document.getElementById('rev').textContent=Math.round(total).toLocaleString('en-GB');
+  document.getElementById('admin').textContent=Math.round(e*d*0.25).toLocaleString('en-GB')+' hrs';
+}
+roiCalc();
+
+function pCalc(){
+  var e=+document.getElementById('p-eng').value,d=+document.getElementById('p-dir').value;
+  document.getElementById('p-eng-out').textContent=e;
+  document.getElementById('p-dir-out').textContent=d;
+  document.getElementById('p-eng-label').textContent=e+' field licence'+(e!==1?'s':'')+' @ £25/user';
+  document.getElementById('p-dir-label').textContent=d+' back-office licence'+(d!==1?'s':'')+' @ £25/user';
+  var ec=e*25,dc=d*25,tot=ec+dc+100;
+  document.getElementById('p-eng-cost').textContent='£'+ec+'/mo';
+  document.getElementById('p-dir-cost').textContent='£'+dc+'/mo';
+  document.getElementById('p-total').textContent='~£'+tot.toLocaleString('en-GB')+'/mo';
+}
+pCalc();
+</script>
+</body>
+</html>
